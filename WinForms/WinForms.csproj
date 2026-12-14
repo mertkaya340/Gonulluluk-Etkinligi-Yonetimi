@@ -18,5 +18,11 @@
     <Compile Update="AnaForm.Designer.cs">
       <DependentUpon>AnaForm.cs</DependentUpon>
     </Compile>
+    <Compile Update="EtkinlikFormu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="EtkinlikFormu.Designer.cs">
+      <DependentUpon>EtkinlikFormu.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>
