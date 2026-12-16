@@ -1,0 +1,15 @@
+using System;
+
+namespace GonullulukYonetimi.Entities
+{
+    public class Gorev
+    {
+        public Etkinlik? Etkinlik { get; set; }
+        public string Ad { get; set; } = string.Empty;
+        public int Kontenjan { get; set; }
+
+        // Görevin günü bağlı olduğu etkinlikten gelir.
+        public TimeSpan BaslangicSaati { get; set; }
+        public TimeSpan BitisSaati { get; set; }
+    }
+}
