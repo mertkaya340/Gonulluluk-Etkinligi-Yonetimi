@@ -5,6 +5,7 @@ namespace GonullulukYonetimi.Entities
     public class Etkinlik
     {
         private DateTime tarih;
+        public int Id { get; set; }
 
         public string Ad { get; set; }
         public string Aciklama { get; set; }

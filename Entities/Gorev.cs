@@ -4,6 +4,7 @@ namespace GonullulukYonetimi.Entities
 {
     public class Gorev
     {
+        public int Id { get; set; }
         public Etkinlik? Etkinlik { get; set; }
         public string Ad { get; set; } = string.Empty;
         public int Kontenjan { get; set; }
