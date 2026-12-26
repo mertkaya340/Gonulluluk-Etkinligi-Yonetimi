@@ -10,6 +10,7 @@ namespace GonullulukYonetimi.Entities
         public string Ad { get; set; }
         public string Aciklama { get; set; }
         public string Yer { get; set; }
+        public bool Aktif { get; set; }
 
         public DateTime Tarih
         {
@@ -22,6 +23,7 @@ namespace GonullulukYonetimi.Entities
             Ad = string.Empty;
             Aciklama = string.Empty;
             Yer = string.Empty;
+            Aktif = true;
             Tarih = DateTime.Today;
         }
 
@@ -30,6 +32,7 @@ namespace GonullulukYonetimi.Entities
             Ad = ad;
             Aciklama = aciklama;
             Yer = yer;
+            Aktif = true;
             Tarih = tarih.Date;
         }
     }
