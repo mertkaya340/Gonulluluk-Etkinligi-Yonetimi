@@ -7,7 +7,7 @@ namespace GonullulukYonetimi
 {
     public partial class GorevFormu : Form
     {
-        private readonly EtkinlikServisi etkinlikServisi;
+        private readonly AtamaServisi atamaServisi = new AtamaServisi();
         private readonly GorevServisi gorevServisi;
 
         public GorevFormu()
@@ -17,43 +17,48 @@ namespace GonullulukYonetimi
 
         public GorevFormu(EtkinlikServisi etkinlikServisi, GorevServisi gorevServisi)
         {
-            this.etkinlikServisi = etkinlikServisi ?? throw new ArgumentNullException(nameof(etkinlikServisi));
+            ArgumentNullException.ThrowIfNull(etkinlikServisi);
             this.gorevServisi = gorevServisi ?? throw new ArgumentNullException(nameof(gorevServisi));
 
             InitializeComponent();
             baslangicSecici.Value = DateTime.Today.AddHours(9);
             bitisSecici.Value = DateTime.Today.AddHours(10);
-            EtkinlikleriYenile();
+            Yenile();
+        }
+
+        private void Yenile()
+        {
+            int seciliId = (etkinlikSecici.SelectedItem as Etkinlik)?.Id ?? 0;
+            etkinlikSecici.Items.Clear();
+            foreach (Etkinlik etkinlik in gorevServisi.AktifEtkinlikleriListele())
+            {
+                etkinlikSecici.Items.Add(etkinlik);
+                if (etkinlik.Id == seciliId)
+                    etkinlikSecici.SelectedItem = etkinlik;
+            }
+
+            kaydetDugmesi.Enabled = etkinlikSecici.Items.Count > 0;
+            uyariEtiketi.Text = gorevServisi.HataMesaji;
+            if (uyariEtiketi.Text == "" && !kaydetDugmesi.Enabled)
+                uyariEtiketi.Text = "Önce Etkinlik Kayıtları ekranından bir etkinlik ekleyin.";
+
             ListeyiYenile();
         }
 
-        private void FormEtkinlesti(object? sender, EventArgs e)
+        private void YenileDugmesiTiklandi(object? sender, EventArgs e)
         {
-            if (etkinlikSecici.Items.Count != etkinlikServisi.KayitSayisi)
-            {
-                EtkinlikleriYenile();
-            }
-
-            if (gorevListesi.Items.Count != gorevServisi.KayitSayisi)
-            {
-                ListeyiYenile();
-            }
+            Yenile();
         }
 
-        private void EtkinlikleriYenile()
+        private void AtamaDugmesiTiklandi(object? sender, EventArgs e)
         {
-            Etkinlik? secili = etkinlikSecici.SelectedItem as Etkinlik;
-            etkinlikSecici.Items.Clear();
-            foreach (Etkinlik etkinlik in etkinlikServisi.Listele())
+            if (gorevListesi.SelectedItem is not Gorev gorev)
             {
-                etkinlikSecici.Items.Add(etkinlik);
+                uyariEtiketi.Text = "Listeden bir görev seçin.";
+                return;
             }
-
-            etkinlikSecici.SelectedItem = secili;
-            kaydetDugmesi.Enabled = etkinlikSecici.Items.Count > 0;
-            uyariEtiketi.Text = etkinlikSecici.Items.Count == 0
-                ? "Önce Etkinlik Kayıtları ekranından bir etkinlik ekleyin."
-                : string.Empty;
+            using var form = new AtamaFormu(gorev, atamaServisi);
+            form.ShowDialog(this);
         }
 
         private void EtkinlikBicimlendir(object? sender, ListControlConvertEventArgs e)
@@ -87,27 +92,28 @@ namespace GonullulukYonetimi
                 return;
             }
 
-            ListeyiYenile();
-            gorevListesi.TopIndex = gorevListesi.Items.Count - 1;
             uyariEtiketi.Text = string.Empty;
+            ListeyiYenile(gorev.Id);
             adKutusu.Clear();
             kontenjanKutusu.Clear();
             adKutusu.Focus();
         }
 
-        private void ListeyiYenile()
+        private void ListeyiYenile(int seciliId = 0)
         {
+            if (seciliId == 0 && gorevListesi.SelectedItem is Gorev secili)
+                seciliId = secili.Id;
+
             gorevListesi.Items.Clear();
             foreach (Gorev gorev in gorevServisi.Listele())
             {
-                string satir = gorev.Etkinlik?.Tarih.ToString("dd.MM.yyyy")
-                    + " - " + gorev.Etkinlik?.Ad + " (" + gorev.Etkinlik?.Yer + ")"
-                    + " - " + gorev.Ad
-                    + " (" + gorev.Kontenjan + " kişi)"
-                    + " - " + gorev.BaslangicSaati.ToString(@"hh\:mm")
-                    + " - " + gorev.BitisSaati.ToString(@"hh\:mm");
-                gorevListesi.Items.Add(satir);
+                gorevListesi.Items.Add(gorev);
+                if (gorev.Id == seciliId)
+                    gorevListesi.SelectedItem = gorev;
             }
+
+            if (gorevServisi.HataMesaji != "")
+                uyariEtiketi.Text = gorevServisi.HataMesaji;
         }
     }
 }
