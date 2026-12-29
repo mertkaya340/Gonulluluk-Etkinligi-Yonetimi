@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
 using GonullulukYonetimi.Entities;
+using GonullulukYonetimi.DAL;
 
 namespace GonullulukYonetimi.BLL
 {
     public class GorevServisi
     {
-        private readonly List<Gorev> gorevler = new List<Gorev>();
+        private readonly GorevDeposu depo = new GorevDeposu();
 
         public string HataMesaji { get; private set; } = string.Empty;
 
@@ -18,7 +19,7 @@ namespace GonullulukYonetimi.BLL
                 return false;
             }
 
-            if (gorev.Etkinlik == null)
+            if (gorev.Etkinlik == null || gorev.Etkinlik.Id <= 0)
             {
                 HataMesaji = "Lütfen bir etkinlik seçin.";
                 return false;
@@ -27,6 +28,12 @@ namespace GonullulukYonetimi.BLL
             if (string.IsNullOrWhiteSpace(gorev.Ad))
             {
                 HataMesaji = "Görev adı boş bırakılamaz.";
+                return false;
+            }
+
+            if (gorev.Ad.Trim().Length > 150)
+            {
+                HataMesaji = "Görev adı en fazla 150 karakter olabilir.";
                 return false;
             }
 
@@ -48,39 +55,66 @@ namespace GonullulukYonetimi.BLL
                 return false;
             }
 
-            Gorev kayit = Kopyala(gorev);
-            kayit.Ad = kayit.Ad.Trim();
-            gorevler.Add(kayit);
-            HataMesaji = string.Empty;
-            return true;
+            gorev.Ad = gorev.Ad.Trim();
+            try
+            {
+                HataMesaji = depo.Ekle(gorev) ? string.Empty : "Etkinlik artık aktif değil. Listeyi yenileyin.";
+            }
+            catch (Exception hata) when (VeritabaniHatasi.Taniniyor(hata))
+            {
+                HataMesaji = VeritabaniHatasi.Mesaj(hata);
+            }
+            return HataMesaji == string.Empty;
+        }
+
+        public List<Etkinlik> AktifEtkinlikleriListele()
+        {
+            try
+            {
+                HataMesaji = string.Empty;
+                return depo.AktifEtkinlikleriListele();
+            }
+            catch (Exception hata) when (VeritabaniHatasi.Taniniyor(hata))
+            {
+                HataMesaji = VeritabaniHatasi.Mesaj(hata);
+                return new List<Etkinlik>();
+            }
         }
 
         public List<Gorev> Listele()
         {
-            List<Gorev> sonuc = new List<Gorev>();
-            foreach (Gorev gorev in gorevler)
+            try
             {
-                sonuc.Add(Kopyala(gorev));
+                HataMesaji = string.Empty;
+                return depo.Listele();
             }
-            return sonuc;
-        }
-
-        // Formdaki değişiklikler kayıtları etkilemesin. Etkinlik ise ortak kalır.
-        private static Gorev Kopyala(Gorev gorev)
-        {
-            return new Gorev
+            catch (Exception hata) when (VeritabaniHatasi.Taniniyor(hata))
             {
-                Etkinlik = gorev.Etkinlik,
-                Ad = gorev.Ad,
-                Kontenjan = gorev.Kontenjan,
-                BaslangicSaati = gorev.BaslangicSaati,
-                BitisSaati = gorev.BitisSaati
-            };
+                HataMesaji = VeritabaniHatasi.Mesaj(hata);
+                return new List<Gorev>();
+            }
         }
 
         public int KayitSayisi
         {
-            get { return gorevler.Count; }
+            get { return Listele().Count; }
+        }
+    }
+
+    internal static class VeritabaniHatasi
+    {
+        public static bool Taniniyor(Exception hata)
+        {
+            return hata is MySqlConnector.MySqlException or System.IO.IOException
+                or UnauthorizedAccessException or System.Text.Json.JsonException
+                or InvalidOperationException or ArgumentException or TimeoutException;
+        }
+
+        public static string Mesaj(Exception hata)
+        {
+            if (hata is MySqlConnector.MySqlException or TimeoutException)
+                return "MySQL işlemi başarısız. Bağlantıyı ve tabloları kontrol edin.";
+            return "MySQL ayarlarını README'deki adımlara göre kontrol edin.";
         }
     }
 }
