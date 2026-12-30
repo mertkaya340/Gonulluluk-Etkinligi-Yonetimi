@@ -12,5 +12,11 @@ namespace GonullulukYonetimi.Entities
         // Görevin günü bağlı olduğu etkinlikten gelir.
         public TimeSpan BaslangicSaati { get; set; }
         public TimeSpan BitisSaati { get; set; }
+
+        public override string ToString()
+        {
+            return $"{Etkinlik?.Tarih:dd.MM.yyyy} - {Etkinlik?.Ad} ({Etkinlik?.Yer}) - {Ad} " +
+                $@"({Kontenjan} kişi) - {BaslangicSaati:hh\:mm} - {BitisSaati:hh\:mm}";
+        }
     }
 }

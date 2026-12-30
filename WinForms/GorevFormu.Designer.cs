@@ -31,6 +31,8 @@ namespace GonullulukYonetimi
             uyariEtiketi = new System.Windows.Forms.Label();
             listeEtiketi = new System.Windows.Forms.Label();
             gorevListesi = new System.Windows.Forms.ListBox();
+            atamaDugmesi = new System.Windows.Forms.Button();
+            yenileDugmesi = new System.Windows.Forms.Button();
             SuspendLayout();
             //
             // baslikEtiketi
@@ -175,7 +177,23 @@ namespace GonullulukYonetimi
             //
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            atamaDugmesi.Location = new System.Drawing.Point(540, 316);
+            atamaDugmesi.Name = "atamaDugmesi";
+            atamaDugmesi.Size = new System.Drawing.Size(140, 36);
+            atamaDugmesi.TabIndex = 16;
+            atamaDugmesi.Text = "Atama ve Katılım";
+            atamaDugmesi.UseVisualStyleBackColor = true;
+            atamaDugmesi.Click += AtamaDugmesiTiklandi;
+            yenileDugmesi.Location = new System.Drawing.Point(410, 316);
+            yenileDugmesi.Name = "yenileDugmesi";
+            yenileDugmesi.Size = new System.Drawing.Size(120, 36);
+            yenileDugmesi.TabIndex = 17;
+            yenileDugmesi.Text = "Yenile";
+            yenileDugmesi.UseVisualStyleBackColor = true;
+            yenileDugmesi.Click += YenileDugmesiTiklandi;
             ClientSize = new System.Drawing.Size(704, 520);
+            Controls.Add(atamaDugmesi);
+            Controls.Add(yenileDugmesi);
             Controls.Add(gorevListesi);
             Controls.Add(listeEtiketi);
             Controls.Add(uyariEtiketi);
@@ -196,7 +214,6 @@ namespace GonullulukYonetimi
             Name = "GorevFormu";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             Text = "Görev Kayıtları";
-            Activated += FormEtkinlesti;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -216,5 +233,7 @@ namespace GonullulukYonetimi
         private System.Windows.Forms.Label uyariEtiketi;
         private System.Windows.Forms.Label listeEtiketi;
         private System.Windows.Forms.ListBox gorevListesi;
+        private System.Windows.Forms.Button atamaDugmesi;
+        private System.Windows.Forms.Button yenileDugmesi;
     }
 }
