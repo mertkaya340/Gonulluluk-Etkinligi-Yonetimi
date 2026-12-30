@@ -44,12 +44,30 @@ namespace GonullulukYonetimi
             AlanlariTemizle();
         }
 
+        private void BasvuruEkraniDugmesiTiklandi(object? sender, EventArgs e)
+        {
+            using BasvuruFormu basvuruFormu = new BasvuruFormu(gonulluServisi, new BasvuruServisi());
+            basvuruFormu.ShowDialog(this);
+        }
+
         private void ListeyiYenile()
         {
-            dgvGonulluler.Rows.Clear();
-            foreach (Gonullu gonullu in gonulluServisi.Listele())
+            try
             {
-                dgvGonulluler.Rows.Add(gonullu.Ad, gonullu.Soyad, gonullu.OgrenciNo);
+                dgvGonulluler.Rows.Clear();
+                foreach (Gonullu gonullu in gonulluServisi.Listele())
+                {
+                    dgvGonulluler.Rows.Add(gonullu.Ad, gonullu.Soyad, gonullu.OgrenciNo);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Gönüllü listesi yüklenemedi: " + ex.Message,
+                    "Bağlantı Hatası",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
             }
         }
 

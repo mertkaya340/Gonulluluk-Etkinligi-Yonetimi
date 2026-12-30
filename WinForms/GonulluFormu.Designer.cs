@@ -10,6 +10,7 @@ namespace GonullulukYonetimi
         private System.Windows.Forms.Label lblOgrenciNo;
         private System.Windows.Forms.TextBox txtOgrenciNo;
         private System.Windows.Forms.Button btnKaydet;
+        private System.Windows.Forms.Button btnBasvuruEkrani;
         private System.Windows.Forms.DataGridView dgvGonulluler;
         private System.Windows.Forms.DataGridViewTextBoxColumn colAd;
         private System.Windows.Forms.DataGridViewTextBoxColumn colSoyad;
@@ -33,6 +34,7 @@ namespace GonullulukYonetimi
             lblOgrenciNo = new System.Windows.Forms.Label();
             txtOgrenciNo = new System.Windows.Forms.TextBox();
             btnKaydet = new System.Windows.Forms.Button();
+            btnBasvuruEkrani = new System.Windows.Forms.Button();
             dgvGonulluler = new System.Windows.Forms.DataGridView();
             colAd = new System.Windows.Forms.DataGridViewTextBoxColumn();
             colSoyad = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -81,6 +83,14 @@ namespace GonullulukYonetimi
             btnKaydet.UseVisualStyleBackColor = true;
             btnKaydet.Click += KaydetDugmesiTiklandi;
 
+            btnBasvuruEkrani.Location = new System.Drawing.Point(325, 125);
+            btnBasvuruEkrani.Name = "btnBasvuruEkrani";
+            btnBasvuruEkrani.Size = new System.Drawing.Size(135, 28);
+            btnBasvuruEkrani.TabIndex = 4;
+            btnBasvuruEkrani.Text = "Görev Başvuruları";
+            btnBasvuruEkrani.UseVisualStyleBackColor = true;
+            btnBasvuruEkrani.Click += BasvuruEkraniDugmesiTiklandi;
+
             dgvGonulluler.AllowUserToAddRows = false;
             dgvGonulluler.AllowUserToDeleteRows = false;
             dgvGonulluler.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -95,7 +105,7 @@ namespace GonullulukYonetimi
             dgvGonulluler.ReadOnly = true;
             dgvGonulluler.RowHeadersVisible = false;
             dgvGonulluler.Size = new System.Drawing.Size(440, 200);
-            dgvGonulluler.TabIndex = 4;
+            dgvGonulluler.TabIndex = 5;
 
             colAd.HeaderText = "Ad";
             colAd.Name = "colAd";
@@ -110,6 +120,7 @@ namespace GonullulukYonetimi
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(480, 390);
             Controls.Add(dgvGonulluler);
+            Controls.Add(btnBasvuruEkrani);
             Controls.Add(btnKaydet);
             Controls.Add(txtOgrenciNo);
             Controls.Add(lblOgrenciNo);
