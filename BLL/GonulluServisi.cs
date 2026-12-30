@@ -1,11 +1,14 @@
+using System;
 using System.Collections.Generic;
+using GonullulukYonetimi.DAL;
 using GonullulukYonetimi.Entities;
+using MySqlConnector;
 
 namespace GonullulukYonetimi.BLL
 {
     public class GonulluServisi
     {
-        private readonly List<Gonullu> gonulluler = new List<Gonullu>();
+        private readonly GonulluDeposu gonulluDeposu = new GonulluDeposu();
 
         public string HataMesaji { get; private set; } = string.Empty;
 
@@ -35,39 +38,39 @@ namespace GonullulukYonetimi.BLL
                 return false;
             }
 
-            Gonullu kayit = Kopyala(gonullu);
-            kayit.Ad = kayit.Ad.Trim();
-            kayit.Soyad = kayit.Soyad.Trim();
-            kayit.OgrenciNo = kayit.OgrenciNo.Trim();
+            Gonullu kayit = new Gonullu
+            {
+                Ad = gonullu.Ad.Trim(),
+                Soyad = gonullu.Soyad.Trim(),
+                OgrenciNo = gonullu.OgrenciNo.Trim()
+            };
 
-            gonulluler.Add(kayit);
-            HataMesaji = string.Empty;
-            return true;
+            try
+            {
+                gonullu.Id = gonulluDeposu.Ekle(kayit);
+                HataMesaji = string.Empty;
+                return true;
+            }
+            catch (InvalidOperationException ex)
+            {
+                HataMesaji = ex.Message;
+                return false;
+            }
+            catch (MySqlException ex)
+            {
+                HataMesaji = "Veritabanı işlemi başarısız: " + ex.Message;
+                return false;
+            }
         }
 
         public List<Gonullu> Listele()
         {
-            List<Gonullu> sonuc = new List<Gonullu>();
-            foreach (Gonullu gonullu in gonulluler)
-            {
-                sonuc.Add(Kopyala(gonullu));
-            }
-            return sonuc;
+            return gonulluDeposu.Listele();
         }
 
         public int KayitSayisi
         {
-            get { return gonulluler.Count; }
-        }
-
-        private static Gonullu Kopyala(Gonullu gonullu)
-        {
-            return new Gonullu
-            {
-                Ad = gonullu.Ad,
-                Soyad = gonullu.Soyad,
-                OgrenciNo = gonullu.OgrenciNo
-            };
+            get { return Listele().Count; }
         }
     }
 }
