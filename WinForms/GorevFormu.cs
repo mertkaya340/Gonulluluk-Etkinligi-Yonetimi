@@ -101,7 +101,7 @@ namespace GonullulukYonetimi
             foreach (Gorev gorev in gorevServisi.Listele())
             {
                 string satir = gorev.Etkinlik?.Tarih.ToString("dd.MM.yyyy")
-                    + " - " + gorev.Etkinlik?.Ad
+                    + " - " + gorev.Etkinlik?.Ad + " (" + gorev.Etkinlik?.Yer + ")"
                     + " - " + gorev.Ad
                     + " (" + gorev.Kontenjan + " kişi)"
                     + " - " + gorev.BaslangicSaati.ToString(@"hh\:mm")
