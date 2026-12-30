@@ -98,15 +98,28 @@ namespace GonullulukYonetimi
 
         private void ListeyiYenile()
         {
-            dgvBasvurular.Rows.Clear();
-            foreach (Basvuru basvuru in basvuruServisi.Listele())
+            try
             {
-                dgvBasvurular.Rows.Add(
-                    basvuru.GonulluAdSoyad,
-                    basvuru.OgrenciNo,
-                    basvuru.EtkinlikAd,
-                    basvuru.GorevAd,
-                    basvuru.Durum
+                List<Basvuru> basvurular = basvuruServisi.Listele();
+                dgvBasvurular.Rows.Clear();
+                foreach (Basvuru basvuru in basvurular)
+                {
+                    dgvBasvurular.Rows.Add(
+                        basvuru.GonulluAdSoyad,
+                        basvuru.OgrenciNo,
+                        basvuru.EtkinlikAd,
+                        basvuru.GorevAd,
+                        basvuru.Durum
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Başvuru listesi yüklenemedi: " + ex.Message,
+                    "Bağlantı Hatası",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
                 );
             }
         }

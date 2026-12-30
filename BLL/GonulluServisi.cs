@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
 using GonullulukYonetimi.DAL;
 using GonullulukYonetimi.Entities;
 using MySqlConnector;
@@ -59,6 +61,11 @@ namespace GonullulukYonetimi.BLL
             catch (MySqlException ex)
             {
                 HataMesaji = "Veritabanı işlemi başarısız: " + ex.Message;
+                return false;
+            }
+            catch (Exception ex) when (ex is IOException || ex is JsonException || ex is UnauthorizedAccessException)
+            {
+                HataMesaji = "MySQL ayar dosyası okunamadı: " + ex.Message;
                 return false;
             }
         }
