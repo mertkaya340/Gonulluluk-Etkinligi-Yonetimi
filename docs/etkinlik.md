@@ -8,7 +8,7 @@
 
 ## Veritabanı Denemesi
 
-Bu bilgisayarda kullanılabilir bir MySQL 8 kurulumu (çalışan sunucu veya `mysql` istemcisi) bulunmadığı için veritabanına bağlanan senaryolar **yapılmadı**. Bu senaryolar gerçek bir MySQL veritabanı olmadan denenmiş gibi gösterilmedi.
+İlk modül denemesinde MySQL erişimi yoktu. Etkinlik ekleme, güncelleme, arama, pasife alma ve görevi olan etkinliğin tarihini koruma sonuçları sonraki [birleşik sürüm test özetinde](birlesik-surum-testleri.md) yer alıyor. Aşağıdaki durumlar ilk modül denemesine aittir.
 
 ## Senaryolar
 

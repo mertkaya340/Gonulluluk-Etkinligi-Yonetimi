@@ -4,7 +4,7 @@ Ana menüden **Görevler** ekranını açın. Etkinliği seçip görev adı, kon
 
 ## Deneme ortamı
 
-Windows, .NET 8 ve geçici MySQL 8.0.45 sunucusu kullanıldı. Boş test şemasında sırasıyla `database/01_kurulum.sql` ve `database/02_ornek.sql` çalıştırıldı. Otomatik test kopyasında yalnızca ayar dosyasının yolu geçici klasöre yönlendirildi. Okul sunucusunda deneme yapılmadı.
+İlk modül denemesinde Windows, .NET 8 ve geçici MySQL 8.0.45 sunucusu kullanıldı. Boş test şemasında sırasıyla `database/01_kurulum.sql` ve `database/02_ornek.sql` çalıştırıldı. Otomatik test kopyasında yalnızca ayar dosyasının yolu geçici klasöre yönlendirildi. Bölüm sunucusundaki sonraki denemeler [birleşik sürüm test özetinde](birlesik-surum-testleri.md) yer alıyor.
 
 | Adım | Beklenen | Gerçekleşen |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Gönüllü ve Başvuru Denemeleri (#11)
 
-Bu bilgisayarda yerel MySQL 8 sunucusu (veya Docker) kurulu olmadığı ve okul sunucusuna şu an erişilemediği için veritabanı gerektiren çalışma zamanı senaryoları **yapılmadı**. Derleme doğrulaması `dotnet build GonullulukYonetimi.sln` ile yapılmıştır (0 Uyarı, 0 Hata).
+İlk modül denemesinde MySQL erişimi yoktu. `dotnet build GonullulukYonetimi.sln` 0 uyarı ve 0 hata ile tamamlandı. Öğrenci numarasının korunması ve mükerrer gönüllü ile başvuruların reddedilmesi sonraki [birleşik sürüm test özetinde](birlesik-surum-testleri.md) yer alıyor. Aşağıdaki tablo ilk modül denemesine aittir.
 
 ## Senaryolar
 
